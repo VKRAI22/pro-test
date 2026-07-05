@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Studio Gateway Authorization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased flex items-center justify-center p-4">
+
+<!-- Crisp Corporate Login Card -->
+<div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden p-8 space-y-6">
+
+    <!-- Header / Identity -->
+    <div class="text-center space-y-2">
+        <div class="inline-flex bg-blue-50 text-blue-600 p-3 rounded-xl border border-blue-100 shadow-sm mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
+        </div>
+        <h2 class="text-xl font-bold text-slate-900 tracking-tight">Regression Center Gateway</h2>
+        <p class="text-xs text-slate-500 max-w-xs mx-auto">Credentials are verified securely in-session to establish automated cross-environment OAuth handshakes.</p>
+    </div>
+
+    <hr class="border-slate-100">
+
+    <!-- Form Elements -->
+    <form action="/login" method="POST" class="space-y-4">
+        <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">Corporate Core ID</label>
+            <div class="relative">
+                <input type="text" name="username" required placeholder="e.g., sa_admin"
+                       class="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 px-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-1 focus:ring-blue-500 transition-all">
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5 uppercase tracking-wider">Password</label>
+            <div class="relative">
+                <input type="password" name="password" required placeholder="••••••••"
+                       class="w-full bg-slate-50 border border-slate-200 rounded-lg py-2.5 px-3.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-1 focus:ring-blue-500 transition-all">
+            </div>
+        </div>
+
+        <!-- Error Notification block (Optional template hook) -->
+        <div th:if="${param.error}" class="bg-rose-50 border border-rose-100 text-rose-600 p-2.5 rounded-lg text-xs font-medium text-center">
+            Invalid Corporate ID or Password context configuration.
+        </div>
+
+        <div class="pt-2">
+            <button type="submit"
+                    class="w-full bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2.5 rounded-lg text-xs transition duration-150 shadow-sm hover:shadow-md tracking-wider uppercase">
+                Authorize & Launch Suite
+            </button>
+        </div>
+    </form>
+
+    <!-- Technical Footer -->
+    <div class="text-center pt-2">
+        <span class="text-[10px] font-mono font-medium text-slate-400 uppercase tracking-widest">Protected Environment Gateway</span>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "transactionId": "TXN-90317-88A",
+  "clientTimestamp": "2026-06-28T19:20:47Z",
+  "authContext": {
+    "tokenType": "Bearer",
+    "scopes": ["read:profile", "write:secure_fetch"]
+  },
+  "meta": {
+    "region": "EAST",
+    "environment": "Staging"
+  }
+}

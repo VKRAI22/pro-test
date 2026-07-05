@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>API Regression Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50/50 text-slate-800 min-h-screen font-sans antialiased">
+
+<!-- Top Navigation Bar -->
+<nav class="bg-white border-b border-slate-200/80 sticky top-0 z-40 shadow-sm backdrop-blur-md bg-white/90">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="bg-blue-600 text-white p-2 rounded-lg shadow-sm">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <div>
+                <h1 class="text-md font-bold text-slate-900 tracking-tight">API Regression Studio</h1>
+                <p class="text-[11px] text-slate-500 font-medium">Cross-Environment Automated Integrity Gateway</p>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <div class="bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-lg flex items-center space-x-2.5">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <span class="text-xs font-medium text-slate-600">Operator: <strong class="font-semibold text-slate-900 font-mono" th:text="${username}">—</strong></span>
+            </div>
+            <a href="/logout" class="text-xs font-semibold text-slate-500 hover:text-rose-600 px-3 py-1.5 rounded-md hover:bg-rose-50 transition-all duration-200 border border-transparent hover:border-rose-100">Sign Out</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-6 py-8">
+
+    <!-- Precision Processing Latency Metadata -->
+    <!-- Precision Processing Latency Metadata Area -->
+    <div th:if="${metrics.startTime != null}" class="bg-white border border-slate-200 rounded-xl px-5 py-3.5 mb-6 flex justify-between items-center text-xs shadow-sm">
+        <div class="flex items-center space-x-8 text-slate-600">
+            <div class="flex items-center space-x-2">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Suite Triggered</span>
+                <span class="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium" th:text="${#temporals.format(metrics.startTime, 'yyyy-MM-dd HH:mm:ss.SSS')}"></span>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Analysis Completed</span>
+                <span class="font-mono bg-slate-100 px-2 py-0.5 rounded text-slate-700 font-medium" th:text="${#temporals.format(metrics.endTime, 'yyyy-MM-dd HH:mm:ss.SSS')}"></span>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-3">
+            <!-- New Download Report Button -->
+            <a href="/download-report" class="bg-white hover:bg-slate-50 text-slate-700 font-semibold px-4 py-1.5 rounded-lg border border-slate-200 shadow-xs inline-flex items-center space-x-2 transition duration-150">
+                <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Export Suite Report</span>
+            </a>
+            <span class="bg-blue-50 text-blue-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg border border-blue-100/60 tracking-wide uppercase">Pipeline Active</span>
+        </div>
+    </div>
+
+    <!-- Live Background Worker Progress Bar Component -->
+    <div id="progressContainer" class="hidden bg-white border border-slate-200 rounded-xl p-5 mb-6 shadow-sm space-y-3">
+        <div class="flex justify-between items-center text-xs">
+            <div class="flex items-center space-x-2">
+                <!-- Changed bg-blue-600 to bg-emerald-600 -->
+                <div class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></div>
+                <span class="font-bold text-slate-800 uppercase tracking-wider">Executing Regression Test Pipeline...</span>
+            </div>
+            <!-- Changed text-blue-600 to text-emerald-600 -->
+            <span id="progressText" class="font-mono font-bold text-emerald-600">0 / 0 Requests Processed (0%)</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200/50">
+            <!-- Changed bg-blue-600 to bg-emerald-600 -->
+            <div id="progressBar" class="bg-emerald-600 h-full w-0 transition-all duration-300 ease-out rounded-full"></div>
+        </div>
+    </div>
+
+    <!-- Metric Cards Grid -->
+    <div class="grid grid-cols-2 md:grid-cols-6 gap-4 mb-8">
+        <button onclick="filterTable('all')" class="metric-card bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-slate-300 transition-all cursor-pointer active-filter" data-filter="all">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Total Tests</p>
+            <p class="text-2xl font-bold text-slate-900 font-mono mt-1" th:text="${metrics.total}">0</p>
+        </button>
+        <button onclick="filterTable('passed')" class="metric-card bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all cursor-pointer border-l-4 border-l-emerald-500" data-filter="passed">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider text-emerald-600">Passed</p>
+            <p class="text-2xl font-bold text-emerald-600 font-mono mt-1" th:text="${metrics.matched}">0</p>
+        </button>
+        <button onclick="filterTable('mismatched')" class="metric-card bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-rose-300 transition-all cursor-pointer border-l-4 border-l-rose-500" data-filter="mismatched">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider text-rose-600">Mismatched</p>
+            <p class="text-2xl font-bold text-rose-600 font-mono mt-1" th:text="${metrics.mismatched}">0</p>
+        </button>
+        <button onclick="filterTable('2xx')" class="metric-card bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-300 transition-all cursor-pointer" data-filter="2xx">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">2xx Success</p>
+            <p class="text-2xl font-bold text-blue-600 font-mono mt-1" th:text="${metrics.c2xx}">0</p>
+        </button>
+        <button onclick="filterTable('4xx')" class="metric-card bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-amber-300 transition-all cursor-pointer" data-filter="4xx">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">4xx Mismatches</p>
+            <p class="text-2xl font-bold text-amber-600 font-mono mt-1" th:text="${metrics.c4xx}">0</p>
+        </button>
+        <button onclick="filterTable('5xx')" class="metric-card bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-red-300 transition-all cursor-pointer" data-filter="5xx">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">5xx Failures</p>
+            <p class="text-2xl font-bold text-red-600 font-mono mt-1" th:text="${metrics.c5xx}">0</p>
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+
+        <!-- Left Side Control Panel Form -->
+        <div class="space-y-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm space-y-4">
+                <h3 class="text-xs font-bold uppercase text-slate-800 tracking-wider border-b border-slate-100 pb-2">Suite Configurations</h3>
+
+                <form action="/compare-live" method="POST" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Source Target</label>
+                        <select name="sourceEnv" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-500 transition-colors">
+                            <option value="Staging">Staging (Lower Cluster)</option>
+                            <option value="PreProd">PreProd (Mirror Core)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Target Boundary</label>
+                        <select name="targetEnv" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-500 transition-colors">
+                            <option value="PreProd">PreProd (Mirror Core)</option>
+                            <option value="Production">Production (Live Host)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 mb-1">Application Module</label>
+                        <select name="appModule" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-500 transition-colors">
+                            <option value="Identity-Service">Identity-Service</option>
+                            <option value="Order-Billing">Order-Billing</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg text-xs transition duration-150 shadow-sm tracking-wide">Trigger Comparative Suite</button>
+                </form>
+
+                <!-- Reset Application Button -->
+                <form action="/reset" method="POST" class="pt-2 border-t border-slate-100">
+                    <button type="submit" class="w-full bg-slate-50 hover:bg-rose-50 border border-slate-200 text-slate-600 hover:text-rose-600 font-medium py-2 rounded-lg text-xs transition duration-150">
+                        Purge Working Metrics
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Log Table View Ledger -->
+        <div class="lg:col-span-3 bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-5 py-3 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <div class="flex items-center space-x-3">
+                    <span class="text-xs font-bold text-slate-600 uppercase">API Comparison Results</span>
+                    <div id="filterBadge" class="hidden flex items-center space-x-2 bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg text-xs font-semibold">
+                        <span id="filterText">Filtering: All</span>
+                        <button onclick="clearFilter()" class="ml-2 hover:bg-blue-200 px-1.5 py-0.5 rounded font-bold text-sm">&times;</button>
+                    </div>
+                </div>
+                <div id="resultCount" class="text-xs font-mono text-slate-500">Loading...</div>
+            </div>
+            <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-50 text-slate-500 uppercase font-mono tracking-wider border-b border-slate-200 text-[10px]">
+                <tr>
+                    <th class="p-3.5 font-bold">Module Path & Target</th>
+                    <th class="p-3.5 font-bold">Flow Topology</th>
+                    <th class="p-3.5 font-bold">HTTP Code Matrix</th>
+                    <th class="p-3.5 font-bold">Evaluation Result</th>
+                    <th class="p-3.5 font-bold text-right">Payloads</th>
+                </tr>
+                </thead>
+                <tbody id="tableBody" class="divide-y divide-slate-200/60 font-medium">
+                <tr th:each="pair : ${pairs}" th:classappend="${pair.isMatched} ? 'bg-transparent' : 'bg-rose-50/30 border-l-4 border-l-rose-500'" class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-semibold text-slate-900" th:text="${pair.applicationModule}"></td>
+                    <td class="p-3.5 font-mono text-slate-500">
+                        <span class="text-blue-600 font-semibold" th:text="${pair.sourceEnv}"></span> ➔ <span class="text-purple-600 font-semibold" th:text="${pair.targetEnv}"></span>
+                    </td>
+                    <td class="p-3.5 font-mono">
+                        <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600" th:text="${pair.sourceStatusCode}"></span>
+                        <span class="text-slate-300 mx-1">/</span>
+                        <span class="px-1.5 py-0.5 rounded border font-semibold" th:classappend="${pair.targetStatusCode == 200} ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'" th:text="${pair.targetStatusCode}"></span>
+                    </td>
+                    <td class="p-3.5">
+                                <span th:if="${pair.isMatched}" class="text-emerald-600 font-bold flex items-center space-x-1">
+                                    <span>Passed</span>
+                                </span>
+                        <div th:if="${!pair.isMatched}" class="space-y-0.5">
+                            <span class="text-rose-600 font-bold tracking-wide">Mismatch Fault</span>
+                            <span class="text-[10px] font-mono text-slate-400 block max-w-xs truncate" th:text="${pair.diffMessage}"></span>
+                        </div>
+                    </td>
+                    <td class="p-3.5 text-right">
+                        <button th:data-src-req="${pair.sourceRequestBody}" th:data-src-res="${pair.sourceResponseBody}"
+                                th:data-tgt-req="${pair.targetRequestBody}" th:data-tgt-res="${pair.targetResponseBody}"
+                                onclick="openInspector(this)"
+                                class="border border-slate-200 hover:border-blue-300 hover:bg-blue-50 font-bold px-3 py-1.5 rounded-lg text-[11px] text-slate-600 hover:text-blue-700 shadow-sm bg-white transition-all duration-150">
+                            Inspect Data
+                        </button>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(pairs)}" id="emptyRow">
+                    <td colspan="5" class="text-center p-12 text-slate-400 font-mono bg-white">
+                        <svg class="w-8 h-8 mx-auto text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
+                        No Active Comparisons Engine Buffers Ready.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<!-- Side-by-Side Payload Modal View Overlays -->
+<div id="inspectorModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs flex justify-center items-center p-2 z-50 transition-opacity duration-200">
+    <div class="bg-white w-screen h-screen md:w-full md:h-auto md:max-w-full rounded-xl border border-slate-200 shadow-xl overflow-hidden flex flex-col md:max-h-[95vh]">
+        <header class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center flex-shrink-0">
+            <h3 class="font-bold text-slate-900 font-mono text-sm tracking-tight">Side-by-Side Transaction Object Payload Comparison</h3>
+            <button onclick="closeInspector()" class="text-slate-400 hover:text-slate-600 font-bold text-2xl transition-colors">&times;</button>
+        </header>
+        <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs flex-grow">
+
+            <!-- Source Container Module Block -->
+            <div class="space-y-4 min-w-0">
+                <h4 class="text-xs font-bold text-blue-600 border-b border-blue-100 pb-1.5 uppercase tracking-wider sticky top-0 bg-white">Source Configuration</h4>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold font-mono tracking-wider">POST Body</span>
+                            <button onclick="copyToClipboard('modalSrcReq', this)" class="p-1.5 rounded hover:bg-slate-200 transition-colors group" title="Copy to clipboard">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre id="modalSrcReq" class="bg-slate-50 border border-slate-200 p-3 rounded-lg font-mono text-slate-700 overflow-auto shadow-inner h-24 whitespace-pre-wrap break-words text-[9px]"></pre>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold font-mono tracking-wider">Response Object Payload</span>
+                            <button onclick="copyToClipboard('modalSrcRes', this)" class="p-1.5 rounded hover:bg-slate-200 transition-colors group" title="Copy to clipboard">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre id="modalSrcRes" class="bg-slate-50 border border-slate-200 p-4 rounded-lg font-mono text-amber-700 overflow-auto shadow-inner flex-grow whitespace-pre-wrap break-words"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Container Module Block -->
+            <div class="space-y-4 min-w-0">
+                <h4 class="text-xs font-bold text-purple-600 border-b border-purple-100 pb-1.5 uppercase tracking-wider sticky top-0 bg-white">Target Configuration</h4>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold font-mono tracking-wider">POST Body</span>
+                            <button onclick="copyToClipboard('modalTgtReq', this)" class="p-1.5 rounded hover:bg-slate-200 transition-colors group" title="Copy to clipboard">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre id="modalTgtReq" class="bg-slate-50 border border-slate-200 p-3 rounded-lg font-mono text-slate-700 overflow-auto shadow-inner h-24 whitespace-pre-wrap break-words text-[9px]"></pre>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] uppercase text-slate-400 font-bold font-mono tracking-wider">Response Object Payload</span>
+                            <button onclick="copyToClipboard('modalTgtRes', this)" class="p-1.5 rounded hover:bg-slate-200 transition-colors group" title="Copy to clipboard">
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre id="modalTgtRes" class="bg-slate-50 border border-slate-200 p-4 rounded-lg font-mono text-purple-700 overflow-auto shadow-inner flex-grow whitespace-pre-wrap break-words"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentFilter = 'all';
+    let pairsData = {}; // Store pair data by row ID
+    
+    function filterTable(type) {
+        console.log('filterTable called with type:', type);
+        currentFilter = type;
+        
+        // Highlight active filter card
+        document.querySelectorAll('.metric-card').forEach(card => {
+            card.classList.remove('ring-2', 'ring-blue-400', 'bg-blue-50');
+            if (card.getAttribute('data-filter') === type) {
+                card.classList.add('ring-2', 'ring-blue-400', 'bg-blue-50');
+            }
+        });
+        
+        // Show filter badge if not 'all'
+        const badge = document.getElementById('filterBadge');
+        if (type !== 'all') {
+            badge.classList.remove('hidden');
+            const filterLabel = {
+                'passed': 'Passed Tests',
+                'mismatched': 'Mismatched Tests',
+                '2xx': '2xx Success Responses',
+                '4xx': '4xx Client Errors',
+                '5xx': '5xx Server Errors'
+            };
+            document.getElementById('filterText').textContent = 'Filtering: ' + filterLabel[type];
+        } else {
+            badge.classList.add('hidden');
+        }
+        
+        // Fetch filtered data
+        console.log('Fetching from /filter-pairs?type=' + type);
+        fetch(`/filter-pairs?type=${type}`)
+            .then(response => {
+                console.log('Filter response status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Filter data received:', data.length, 'items');
+                console.log('First item:', data[0]);
+                renderTable(data);
+            })
+            .catch(err => {
+                console.error('Filter error:', err);
+                alert('Error filtering results: ' + err.message);
+            });
+    }
+    
+    function clearFilter() {
+        filterTable('all');
+    }
+    
+    function renderTable(pairs) {
+        console.log('renderTable called with', pairs.length, 'pairs');
+        const tbody = document.getElementById('tableBody');
+        const resultCount = document.getElementById('resultCount');
+        
+        if (!tbody) {
+            console.error('ERROR: tbody element not found!');
+            return;
+        }
+        
+        resultCount.textContent = pairs.length + ' result' + (pairs.length !== 1 ? 's' : '');
+        
+        // Clear stored data
+        pairsData = {};
+        
+        if (pairs.length === 0) {
+            console.log('No pairs, showing empty state');
+            tbody.innerHTML = '<tr id="emptyRow"><td colspan="5" class="text-center p-12 text-slate-400 font-mono bg-white"><svg class="w-8 h-8 mx-auto text-slate-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>No Active Comparisons Engine Buffers Ready.</td></tr>';
+            return;
+        }
+        
+        console.log('Rendering', pairs.length, 'rows');
+        
+        tbody.innerHTML = pairs.map((pair, index) => {
+            const rowId = 'row-' + index;
+            // Store pair data in memory instead of HTML attributes
+            pairsData[rowId] = {
+                srcReq: pair.sourceRequestBody,
+                srcRes: pair.sourceResponseBody,
+                tgtReq: pair.targetRequestBody,
+                tgtRes: pair.targetResponseBody
+            };
+            
+            return `
+            <tr class="${pair.isMatched ? 'bg-transparent' : 'bg-rose-50/30 border-l-4 border-l-rose-500'} hover:bg-slate-50/60 transition-colors">
+                <td class="p-3.5 font-semibold text-slate-900">${escapeHtml(pair.applicationModule)}</td>
+                <td class="p-3.5 font-mono text-slate-500">
+                    <span class="text-blue-600 font-semibold">${escapeHtml(pair.sourceEnv)}</span> ➔ 
+                    <span class="text-purple-600 font-semibold">${escapeHtml(pair.targetEnv)}</span>
+                </td>
+                <td class="p-3.5 font-mono">
+                    <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">${pair.sourceStatusCode}</span>
+                    <span class="text-slate-300 mx-1">/</span>
+                    <span class="px-1.5 py-0.5 rounded border font-semibold ${pair.targetStatusCode >= 200 && pair.targetStatusCode < 300 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">${pair.targetStatusCode}</span>
+                </td>
+                <td class="p-3.5">
+                    ${pair.isMatched ? 
+                        '<span class="text-emerald-600 font-bold">Passed</span>' :
+                        '<div class="space-y-0.5"><span class="text-rose-600 font-bold tracking-wide">Mismatch Fault</span><span class="text-[10px] font-mono text-slate-400 block max-w-xs truncate">' + escapeHtml(pair.diffMessage) + '</span></div>'
+                    }
+                </td>
+                <td class="p-3.5 text-right">
+                    <button 
+                        onclick="openInspectorByRowId('${rowId}')"
+                        class="border border-slate-200 hover:border-blue-300 hover:bg-blue-50 font-bold px-3 py-1.5 rounded-lg text-[11px] text-slate-600 hover:text-blue-700 shadow-sm bg-white transition-all duration-150">
+                        Inspect Data
+                    </button>
+                </td>
+            </tr>
+            `;
+        }).join('');
+        console.log('Table rendered successfully with', pairs.length, 'rows');
+    }
+    
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    function openInspectorByRowId(rowId) {
+        const data = pairsData[rowId];
+        if (!data) {
+            console.error('Row data not found:', rowId);
+            return;
+        }
+        document.getElementById('modalSrcReq').textContent = formatJson(data.srcReq);
+        document.getElementById('modalSrcRes').textContent = formatJson(data.srcRes);
+        document.getElementById('modalTgtReq').textContent = formatJson(data.tgtReq);
+        document.getElementById('modalTgtRes').textContent = formatJson(data.tgtRes);
+        document.getElementById('inspectorModal').classList.remove('hidden');
+    }
+    
+    function openInspector(btn) {
+        document.getElementById('modalSrcReq').textContent = formatJson(btn.getAttribute('data-src-req'));
+        document.getElementById('modalSrcRes').textContent = formatJson(btn.getAttribute('data-src-res'));
+        document.getElementById('modalTgtReq').textContent = formatJson(btn.getAttribute('data-tgt-req'));
+        document.getElementById('modalTgtRes').textContent = formatJson(btn.getAttribute('data-tgt-res'));
+        document.getElementById('inspectorModal').classList.remove('hidden');
+    }
+    
+    function closeInspector() {
+        document.getElementById('inspectorModal').classList.add('hidden');
+    }
+    
+    function formatJson(str) {
+        try { return JSON.stringify(JSON.parse(str), null, 2); } catch (e) { return str; }
+    }
+    
+    function copyToClipboard(elementId, button) {
+        const element = document.getElementById(elementId);
+        const text = element.textContent;
+        
+        navigator.clipboard.writeText(text).then(() => {
+            // Change icon to checkmark for feedback
+            const svg = button.querySelector('svg');
+            const originalSvg = svg.outerHTML;
+            svg.outerHTML = '<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+            
+            // Reset icon after 2 seconds
+            setTimeout(() => {
+                button.querySelector('svg').outerHTML = originalSvg;
+            }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy:', err);
+        });
+    }
+    
+    // Initialize with all records
+    document.addEventListener('DOMContentLoaded', function() {
+        filterTable('all');
+    });
+</script>
+
+<script>
+    // Poll the progress endpoint every 500ms if a suite run is active
+    function checkProgress() {
+        fetch('/suite-progress')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('progressContainer');
+                const bar = document.getElementById('progressBar');
+                const text = document.getElementById('progressText');
+
+                if (data.running) {
+                    container.classList.remove('hidden');
+                    bar.style.width = data.percent + '%';
+                    text.textContent = `${data.current} / ${data.total} Requests Processed (${data.percent}%)`;
+
+                    // Keep checking while active
+                    setTimeout(checkProgress, 500);
+                } else {
+                    // If it just finished running, reload the page to populate the finalized data table rows
+                    if (!container.classList.contains('hidden')) {
+                        container.classList.add('hidden');
+                        window.location.reload();
+                    }
+                }
+            });
+    }
+
+    // Initialize check on page load to see if a background pipeline execution is running
+    document.addEventListener("DOMContentLoaded", checkProgress);
+</script>
+</body>
+</html>

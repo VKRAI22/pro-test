@@ -1,0 +1,39 @@
+moduleName: "Identity-Service"
+globalHeaders:
+  Content-Type: "application/json"
+
+auth:
+  enabled: true
+  environments:
+    Staging:
+      step1Url: "https://staging-auth.allstate.com/api/v1/login"
+      step1Headers: { "X-App-User-Id": "PRO_HUB_ROBOT" }
+      step1Body: '{"type": "service_account"}'
+      step2Url: "https://staging-auth.allstate.com/api/v1/credentials"
+      step2Headers: { "X-Device-Type": "Server" }
+      step3Url: "https://staging-auth.allstate.com/oauth/token"
+      step3Headers: { "Content-Type": "application/x-www-form-urlencoded" }
+    PreProd:
+      step1Url: "https://preprod-auth.allstate.com/api/v1/login"
+      step1Headers: { "X-App-User-Id": "PRO_HUB_PROD_ROBOT" }
+      step1Body: '{"type": "service_account"}'
+      step2Url: "https://preprod-auth.allstate.com/api/v1/credentials"
+      step2Headers: { "X-Device-Type": "Server" }
+      step3Url: "https://preprod-auth.allstate.com/oauth/token"
+      step3Headers: { "Content-Type": "application/x-www-form-urlencoded" }
+
+# --- Endpoints Grid with Base URLs and Headers ---
+endpoints:
+  - folderName: "api-v2-secure-fetch"
+    actualPath: "/api/v2/secure-fetch"
+    headers:
+      X-Service-Version: "v2"
+    environments:
+      Staging:
+        baseUrl: "https://staging-identity.allstate.com" # <-- Added Base URL here
+        headers:
+          X-Routing-Target: "Mock-Gateway"
+      PreProd:
+        baseUrl: "https://preprod-identity.allstate.com" # <-- Added Base URL here
+        headers:
+          X-Routing-Target: "Live-Gateway"
